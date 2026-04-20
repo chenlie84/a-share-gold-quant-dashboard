@@ -1,0 +1,13 @@
+{
+  "name": "a-share-gold-quant-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A-share and gold quantitative signal dashboard prototype",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "tesseract.js": "^7.0.0"
+  }
+}

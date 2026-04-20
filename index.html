@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A股 + 黄金量化看板</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Q</div>
+        <div>
+          <strong>MacroQuant</strong>
+          <span>A-SHARE / GOLD</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active"><span>↗</span> 实时行情</button>
+        <button class="nav-item"><span>◎</span> 我的仓位</button>
+        <button class="nav-item"><span>▣</span> 图片识别</button>
+      </nav>
+      <div class="side-stack">
+        <div class="side-kpi">
+          <span>PORTFOLIO</span>
+          <strong id="sideRegime">我的仓位</strong>
+          <p id="sideRegimeNote">手动输入或截图识别</p>
+        </div>
+        <div class="allocation-mini" id="sideAllocation"></div>
+      </div>
+      <div class="side-box">
+        <span>数据状态</span>
+        <strong>真实接口</strong>
+        <p>等待刷新</p>
+      </div>
+    </aside>
+
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>A股 + 黄金量化看板</h1>
+          <p>真实行情源、我的仓位、截图识别与持仓结构</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="refreshBtn" title="刷新行情">↻</button>
+        </div>
+      </header>
+
+      <section class="market-tape" id="marketTape"></section>
+
+      <section class="signal" id="signalPanel"></section>
+
+      <section class="decision-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>我的仓位</h2>
+              <p>输入当前组合占比，用于展示持仓结构和后续真实风控计算</p>
+            </div>
+            <span class="chip" id="portfolioTotalChip">100%</span>
+          </div>
+          <form class="portfolio-form" id="portfolioForm">
+            <label><span>A股</span><input name="ashare" type="number" min="0" max="100" step="1"></label>
+            <label><span>黄金</span><input name="gold" type="number" min="0" max="100" step="1"></label>
+            <label><span>短债</span><input name="bond" type="number" min="0" max="100" step="1"></label>
+            <label><span>现金</span><input name="cash" type="number" min="0" max="100" step="1"></label>
+            <button type="submit">保存仓位</button>
+          </form>
+          <div class="portfolio-note" id="portfolioNote"></div>
+          <form class="upload-box" id="portfolioUploadForm">
+            <label class="upload-label">
+              <span>上传持仓截图识别</span>
+              <input id="portfolioImageInput" name="image" type="file" accept="image/*">
+            </label>
+            <button type="submit">识别图片</button>
+          </form>
+          <pre class="ocr-result" id="ocrResult"></pre>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>真实行情列表</h2>
+            <p>来自东方财富、Tushare、Twelve Data、FRED、EODHD 等已接入数据源</p>
+          </div>
+        </div>
+        <div id="assetBoard"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
